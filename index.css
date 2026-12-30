@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --font-display: "Avenir Next", "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Avenir Next", "SF Pro Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: #0b1220;
+  color: #f1f5f9;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* Studio twilight ambient backdrop */
+.studio-backdrop {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(56, 128, 210, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 45% at 50% 100%, rgba(20, 184, 166, 0.08) 0%, transparent 65%),
+    linear-gradient(180deg, #0d1627 0%, #0a111f 55%, #09101c 100%);
+}
+
+/* Subtle shelf reflection under tube rows */
+.tube-shelf {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(148, 163, 184, 0.14) 15%,
+    rgba(226, 232, 240, 0.22) 50%,
+    rgba(148, 163, 184, 0.14) 85%,
+    transparent 100%
+  );
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Horizontal shake for invalid moves */
+@keyframes tube-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(-7px, 0, 0) rotate(-1.6deg);
+  }
+  38% {
+    transform: translate3d(7px, 0, 0) rotate(1.6deg);
+  }
+  58% {
+    transform: translate3d(-5px, 0, 0) rotate(-1deg);
+  }
+  78% {
+    transform: translate3d(4px, 0, 0) rotate(0.8deg);
+  }
+}
+
+.animate-tube-shake {
+  animation: tube-shake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Cork stopper drop-in when a bottle completes all 4 matching layers */
+@keyframes cork-drop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -20px) scale(0.92);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, 2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-cork-drop {
+  animation: cork-drop 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle celebratory glint sweeping upward inside a completed tube */
+@keyframes solved-sweep {
+  0% {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+  35% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-110%);
+  }
+}
+
+.animate-solved-sweep {
+  animation: solved-sweep 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Animated pouring liquid stream shimmer */
+@keyframes stream-flow {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 36px;
+  }
+}
+
+.pour-stream-flow {
+  background-size: 100% 36px;
+  animation: stream-flow 260ms linear infinite;
+}
+
+/* Splash ripple at the liquid surface during pour */
+@keyframes splash-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.85);
+    opacity: 0;
+  }
+}
+
+.animate-splash-pulse {
+  animation: splash-pulse 420ms ease-out infinite;
+}
+
+@keyframes modal-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modal-pop 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes drawer-slide {
+  0% {
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-drawer-slide {
+  animation: drawer-slide 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tube-shake,
+  .animate-cork-drop,
+  .animate-solved-sweep,
+  .pour-stream-flow,
+  .animate-splash-pulse,
+  .animate-modal-pop,
+  .animate-drawer-slide {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.safe-pt {
+  padding-top: max(env(safe-area-inset-top, 0px), 10px);
+}
+
+.safe-pb {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+}
