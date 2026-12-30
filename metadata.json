@@ -1,0 +1,6 @@
+{
+  "name": "Prism Pour",
+  "description": "A tactile, mobile-first water sort puzzle game with realistic glass tubes, smooth pouring animations, colorblind patterns, handcrafted levels, and endless procedural puzzles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
